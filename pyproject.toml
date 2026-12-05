@@ -35,7 +35,6 @@ dev = [
     "black>=26.1.0",
     "django-stubs>=5.2.0",
     "mypy>=1.13",
-    "pip-audit>=2.10.0",
     "pre-commit>=4.5.0",
     "pytest>=9.0.0",
     "ruff>=0.9.10",
@@ -69,3 +68,6 @@ venv = ".venv"
 [tool.ruff.lint]
 # Hyphenated checkout dir: Ruff flags valid imports as bad module names.
 ignore = ["N999"]
+
+[tool.uv]
+constraint-dependencies = ["filelock>=4.3.0"]
