@@ -68,3 +68,6 @@ venv = ".venv"
 [tool.ruff.lint]
 # Hyphenated checkout dir: Ruff flags valid imports as bad module names.
 ignore = ["N999"]
+
+[tool.uv]
+constraint-dependencies = ["filelock>=4.3.0"]
