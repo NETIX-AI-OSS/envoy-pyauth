@@ -9,6 +9,24 @@
 Releases before `v2.0.0` are not covered here: this file was written to close the gap that
 was blocking consumers held at `v2.0.0` from scoping a move to `v3.0.0`.
 
+## 4.0.1: 2026-12-10 (tag `v4.0.1`)
+
+No change to runtime behaviour; upgrading from 4.0.0 needs no action.
+
+### Changed
+
+- Docstring punctuation in `cloning.py`, `serializers.py` and `utils.py`.
+- Development tooling: audit with `uv` instead of `pip-audit` (with SARIF upload), and dependency updates for the
+  dev and audit groups.
+
+### Added
+
+- `formal/tenant-isolation`: a Z3 model of `EnvoyQueryFilter` proving that a well-formed tenant identity reads only
+  its own organization and a missing identity reads nothing, and listing exactly which inputs return an unscoped
+  queryset. `tests/test_formal_tenant_isolation.py` replays every case against the real filter, with 9
+  `xfail(strict=True)` tests recording that malformed organization values such as `" 7"` or `True` are coerced to a
+  real organization id.
+
 ## 4.0.0: 2026-10-11 (tag `v4.0.0`)
 
 ### Changed: BREAKING
