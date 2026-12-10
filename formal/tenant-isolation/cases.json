@@ -1,0 +1,1934 @@
+[
+ {
+  "shape": "no_request",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "no_request",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "no_request",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "no_request",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "no_request",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "no_request",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "no_request",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "no_request",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "no_attr",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "no_attr",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "no_attr",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "no_attr",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "no_attr",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "no_attr",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "no_attr",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "no_attr",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "envoy_none",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "envoy_none",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "envoy_none",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "envoy_none",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "envoy_none",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "envoy_none",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "envoy_none",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "envoy_none",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "envoy_not_dict",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "envoy_not_dict",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "envoy_not_dict",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "envoy_not_dict",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "envoy_not_dict",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "envoy_not_dict",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "envoy_not_dict",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "envoy_not_dict",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "missing",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "missing",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "none",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "none",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "none",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "none",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "none",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "none",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "none",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "none",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "empty",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "empty",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "empty",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "empty",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "empty",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "empty",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "empty",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "empty",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "bogus",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "bogus",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "bogus",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "bogus",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "bogus",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "bogus",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "bogus",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "bogus",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "none",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": 0,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": 0,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": 0,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": 0,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": 0,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": 0,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": 0,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": 0,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   7
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   0,
+   7
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   7
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   0,
+   7
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": -3,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   -3
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": -3,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   -3,
+   0
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": -3,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   -3
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": -3,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   -3,
+   0
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": -3,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": -3,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": -3,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "int",
+  "n": -3,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "digits",
+  "n": 0,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "digits",
+  "n": 0,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "digits",
+  "n": 0,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "digits",
+  "n": 0,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "digits",
+  "n": 0,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "digits",
+  "n": 0,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "digits",
+  "n": 0,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "digits",
+  "n": 0,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "digits",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   7
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "digits",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   0,
+   7
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "digits",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   7
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "digits",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   0,
+   7
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "digits",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "digits",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "digits",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "digits",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "padded",
+  "n": 0,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   0
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "padded",
+  "n": 0,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   0
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "padded",
+  "n": 0,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   0
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "padded",
+  "n": 0,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   0
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "padded",
+  "n": 0,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "padded",
+  "n": 0,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "padded",
+  "n": 0,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "padded",
+  "n": 0,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "padded",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   7
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "padded",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   0,
+   7
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "padded",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   7
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "padded",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   0,
+   7
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "padded",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "padded",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "padded",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "padded",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "bool",
+  "n": 0,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   0
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "bool",
+  "n": 0,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   0
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "bool",
+  "n": 0,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   0
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "bool",
+  "n": 0,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   0
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "bool",
+  "n": 0,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "bool",
+  "n": 0,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "bool",
+  "n": 0,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "bool",
+  "n": 0,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "bool",
+  "n": 1,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   1
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "bool",
+  "n": 1,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   0,
+   1
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "bool",
+  "n": 1,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   1
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "bool",
+  "n": 1,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   0,
+   1
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "bool",
+  "n": 1,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "bool",
+  "n": 1,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "bool",
+  "n": 1,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "bool",
+  "n": 1,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "float",
+  "n": 0,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   0
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "float",
+  "n": 0,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   0
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "float",
+  "n": 0,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   0
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "float",
+  "n": 0,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   0
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "float",
+  "n": 0,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "float",
+  "n": 0,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "float",
+  "n": 0,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "float",
+  "n": 0,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "float",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   7
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "float",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   0,
+   7
+  ],
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "float",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "scoped",
+  "orgs": [
+   7
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "float",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "scoped",
+  "orgs": [
+   0,
+   7
+  ],
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "float",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "float",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "float",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "float",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "text",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "error",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "text",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "error",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "text",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "error",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "text",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "error",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "text",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "text",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "text",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "text",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "container",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": false,
+  "outcome": "error",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "container",
+  "n": 7,
+  "scf": true,
+  "delete": true,
+  "shared": true,
+  "outcome": "error",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "container",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": false,
+  "outcome": "error",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "container",
+  "n": 7,
+  "scf": true,
+  "delete": false,
+  "shared": true,
+  "outcome": "error",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "container",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "container",
+  "n": 7,
+  "scf": false,
+  "delete": true,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": true
+ },
+ {
+  "shape": "dict",
+  "kind": "container",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": false,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ },
+ {
+  "shape": "dict",
+  "kind": "container",
+  "n": 7,
+  "scf": false,
+  "delete": false,
+  "shared": true,
+  "outcome": "unscoped",
+  "orgs": null,
+  "live_only": false
+ }
+]
