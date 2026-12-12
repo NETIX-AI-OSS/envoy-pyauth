@@ -1,71 +1,90 @@
 from types import SimpleNamespace
 
-from envoy_pyauth.decorator import envoy_internal_only, envoy_permission
+import pytest
+
+from envoy_pyauth.decorator import (
+    envoy_auth_exempt,
+    envoy_internal_only,
+    envoy_permission,
+)
 
 
-def _request(identity):
+def _req(identity):
     return SimpleNamespace(envoy=identity)
 
 
-def test_envoy_permission_supports_function_and_method_views():
+def _id(org=0, **extra):
+    return {"organization": org, "permissions": [], **extra}
+
+
+def test_envoy_auth_exempt_and_permission_happy_paths():
+    @envoy_auth_exempt
+    def health(x):
+        return f"ok:{x}"
+
+    @envoy_auth_exempt
+    class HealthView:
+        pass
+
+    assert health._envoy_auth_exempt is True and health("ping") == "ok:ping" and health.__name__ == "health"
+    assert HealthView._envoy_auth_exempt is True and isinstance(HealthView, type)
+
     @envoy_permission("asset-edit")
-    def function_view(request):
-        return "function-ok"
+    def fn(request):
+        return "fn-ok"
 
     class View:
         @envoy_permission("asset-edit")
-        def method_view(self, request):
+        def method(self, request):
             return "method-ok"
 
     identity = {"permissions": ["asset-edit"], "organization": 7}
-    assert function_view(_request(identity)) == "function-ok"
-    assert View().method_view(_request(identity)) == "method-ok"
-    assert function_view.__name__ == "function_view"
+    assert fn(_req(identity)) == "fn-ok"
+    assert fn(request=_req(identity)) == "fn-ok"
+    assert View().method(_req(identity)) == "method-ok"
+    assert fn.__name__ == "fn"
 
 
-def test_envoy_permission_fails_closed_without_identity_or_required_permission(monkeypatch):
+@pytest.mark.parametrize(
+    ("args", "expected_status"),
+    [
+        ((), 401),
+        ((_req(None),), 401),
+        ((_req("not-a-dict"),), 401),
+        ((_req({"permissions": "asset-edit", "organization": 7}),), 401),
+        ((_req({"permissions": ["asset-edit"]}),), 401),
+        ((_req({"permissions": ["asset-edit"], "organization": "bogus"}),), 401),
+        ((_req({"permissions": [], "organization": 7}),), 403),
+    ],
+)
+def test_envoy_permission_fails_closed(monkeypatch, args, expected_status):
     @envoy_permission("asset-edit")
-    def view(request):
+    def view(*_args):
         return "should-not-run"
 
     monkeypatch.setenv("DJANGO_DEBUG", "TRUE")
-    assert view(_request(None)).status_code == 401
-    assert view(_request({"permissions": [], "organization": 7})).status_code == 403
-    assert view(_request({"permissions": "asset-edit", "organization": 7})).status_code == 401
-    assert view(_request({"permissions": ["asset-edit"]})).status_code == 401
+    assert view(*args).status_code == expected_status
 
 
-def test_internal_only_requires_explicit_platform_identity():
-    @envoy_internal_only()
-    def view(request):
-        return "ok"
-
-    assert view(_request(None)).status_code == 401
-    assert view(_request({"user_type": "organization", "organization": 7, "permissions": []})).status_code == 403
-
-
-def test_internal_only_accepts_explicit_and_legacy_platform_identity():
-    @envoy_internal_only()
-    def view(request):
-        return "ok"
-
-    assert view(_request({"is_platform_internal": True, "organization": 0, "permissions": []})) == "ok"
-    legacy = {
-        "username": "platform_internal",
-        "user_id": 0,
-        "organization": 0,
-        "is_superuser": True,
-        "permissions": [],
-    }
-    assert view(_request(legacy)) == "ok"
-
-
-def test_internal_only_named_services_are_opt_in():
-    @envoy_internal_only(allowed_services=("tag-service",))
+@pytest.mark.parametrize(
+    ("identity", "allowed", "expected"),
+    [
+        (None, (), 401),
+        (_id(7, user_type="organization"), (), 403),
+        (_id(is_platform_internal="false"), (), 403),
+        (_id(username="platform_internal", user_id=1, is_superuser=True), (), 403),
+        (_id(7, user_type="service", service_name="tag-service"), (), 403),
+        (_id(7, user_type="service", service_name="other-service"), ("tag-service",), 403),
+        (_id(is_platform_internal=True), (), "ok"),
+        (_id(is_platform_internal="true"), (), "ok"),
+        (_id(username="platform_internal", user_id=0, is_superuser=True), (), "ok"),
+        (_id(7, user_type="service", service_name="tag-service"), ("tag-service",), "ok"),
+    ],
+)
+def test_internal_only_enforcement(identity, allowed, expected):
+    @envoy_internal_only(allowed_services=allowed)
     def view(*, request):
         return "ok"
 
-    tag = {"user_type": "service", "service_name": "tag-service", "organization": 7, "permissions": []}
-    other = {"user_type": "service", "service_name": "other-service", "organization": 7, "permissions": []}
-    assert view(request=_request(tag)) == "ok"
-    assert view(request=_request(other)).status_code == 403
+    result = view(request=_req(identity))
+    assert result == "ok" if expected == "ok" else result.status_code == expected
