@@ -27,6 +27,8 @@ jobs:
           python-version: "3.14"
       - name: Install locked dependencies
         run: uv sync --locked --all-groups
+      - name: Build
+        run: uv build
       - name: Test
         run: uv run pytest -q
       - name: Lint
