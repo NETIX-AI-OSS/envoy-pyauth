@@ -9,6 +9,15 @@
 Releases before `v2.0.0` are not covered here: this file was written to close the gap that
 was blocking consumers held at `v2.0.0` from scoping a move to `v3.0.0`.
 
+## 4.1.0: unreleased
+
+### Changed
+
+- Cached identities are signed with Django's `SECRET_KEY`, bound to their cache key and carry their own expiry. An
+  entry that does not verify is a cache miss: the identity is resolved again from the auth service. The key prefix
+  moves to `envoy_pyauth:auth:v3:`, so entries written by older versions are never read. No consumer change is needed;
+  services that share a cache must share `SECRET_KEY` to reuse each other's entries.
+
 ## 4.0.1: 2026-12-10 (tag `v4.0.1`)
 
 No change to runtime behaviour; upgrading from 4.0.0 needs no action.
