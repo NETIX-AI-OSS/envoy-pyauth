@@ -37,6 +37,8 @@ Positive cache behavior:
 - Cache keys contain only a SHA-256 digest of the credential.
 - `ENVOY_AUTH_CACHE_TTL` may lower the lifetime but cannot exceed 30 seconds.
 - A JWT `exp` claim shortens the cache lifetime further.
+- Entries are signed with Django's `SECRET_KEY`, bound to their cache key and carry their own expiry. One that does
+  not verify is treated as a miss and resolved again.
 - Payloads without `organization` plus a list-like `permissions` value are rejected.
 
 `DJANGO_DEBUG` never injects identity and never changes this behavior.

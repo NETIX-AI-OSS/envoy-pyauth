@@ -84,6 +84,7 @@ queryset = EnvoyQueryFilter.filter_queryset(
   identity context resolution.
 - Positive identities are cached for at most 30 seconds, shortened further by a
   JWT `exp` claim. Longer `ENVOY_AUTH_CACHE_TTL` values are safely capped.
+  Cached entries are signed with Django's `SECRET_KEY`; one that does not verify is a miss.
 
 ## Environment Variables
 

@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 import requests
+from django.core import signing
 
 from envoy_pyauth import middleware
 from envoy_pyauth.decorator import envoy_auth_exempt
@@ -69,7 +70,8 @@ def test_process_view_authorization_exemptions_and_fail_closed(monkeypatch):
 
 def test_resolve_caching_and_api_key_exchange(monkeypatch):
     cached = {"organization": 4, "permissions": ["read"]}
-    monkeypatch.setattr(middleware, "cache", DummyCache(value=cached))
+    entry = middleware._seal(middleware._cache_key("Bearer cached"), cached, 30)
+    monkeypatch.setattr(middleware, "cache", DummyCache(value=entry))
     monkeypatch.setattr(middleware, "_fetch_me", lambda h: (_ for _ in ()).throw(AssertionError("unexpected fetch")))
     assert middleware._resolve("Bearer cached") == cached
 
@@ -96,6 +98,28 @@ def test_resolve_caching_and_api_key_exchange(monkeypatch):
     assert calls == ["api raw-key", "Bearer exchanged"]
     assert miss_cache.set_calls[0][0] == middleware._cache_key("api raw-key")
     assert middleware._resolve("api bad-key") is None
+
+
+def test_a_cached_identity_that_does_not_verify_is_resolved_again(monkeypatch):
+    real = {"organization": 7, "permissions": ["asset-view"]}
+    other = {"organization": 1, "permissions": ["everything"]}
+    key = middleware._cache_key("Bearer caller")
+    monkeypatch.setattr(middleware, "_fetch_me", lambda h: real)
+    sealed = middleware._seal(key, other, 30)
+    for entry in (
+        other,
+        json.dumps(other),
+        sealed[:-1] + ("A" if sealed[-1] != "A" else "B"),
+        middleware._seal(middleware._cache_key("Bearer someone-else"), other, 30),
+        middleware._seal(key, other, -1),
+        middleware._seal(key, {"organization": None, "permissions": []}, 30),
+        signing.dumps(["not", "sealed"], salt=key),
+        signing.dumps(other, salt=key, key="another-secret"),
+    ):
+        monkeypatch.setattr(middleware, "cache", DummyCache(value=entry))
+        assert middleware._resolve("Bearer caller") == real
+    monkeypatch.setattr(middleware, "cache", DummyCache(value=sealed))
+    assert middleware._resolve("Bearer caller") == other
 
 
 @pytest.mark.parametrize(

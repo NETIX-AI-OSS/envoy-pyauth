@@ -8,6 +8,7 @@ import time
 from typing import Any
 
 import requests
+from django.core import signing
 from django.core.cache import cache
 from django.http import HttpResponseBase
 from django.utils.deprecation import MiddlewareMixin
@@ -49,7 +50,7 @@ class AuthorizationMiddleware(MiddlewareMixin):
 
 def _resolve(auth_header: str) -> dict[str, Any] | None:
     cache_key = _cache_key(auth_header)
-    cached = cache.get(cache_key)
+    cached = _open_cached(cache_key, cache.get(cache_key))
     if cached is not None:
         return cached
 
@@ -64,13 +65,31 @@ def _resolve(auth_header: str) -> dict[str, Any] | None:
     if payload is not None:
         timeout = _cache_timeout(auth_header)
         if timeout > 0:
-            cache.set(cache_key, payload, timeout=timeout)
+            cache.set(cache_key, _seal(cache_key, payload, timeout), timeout=timeout)
     return payload
+
+
+def _seal(cache_key: str, payload: dict[str, Any], timeout: int) -> str:
+    """Sign with ``SECRET_KEY``; the salt ties the entry to its credential, so it cannot be copied to another key."""
+    return signing.dumps({"exp": int(time.time()) + timeout, "identity": payload}, salt=cache_key)
+
+
+def _open_cached(cache_key: str, entry: Any) -> dict[str, Any] | None:
+    """The cache is not trusted: an entry that is unsigned, altered, moved or past its own expiry is a miss."""
+    if not isinstance(entry, str):
+        return None
+    try:
+        sealed = signing.loads(entry, salt=cache_key)
+        expired = sealed["exp"] <= time.time()
+    except signing.BadSignature, KeyError, TypeError, ValueError:
+        logger.warning("envoy_pyauth: ignored a cached identity that does not verify")
+        return None
+    return None if expired else _identity_payload(sealed.get("identity"))
 
 
 def _cache_key(auth_header: str) -> str:
     digest = hashlib.sha256(auth_header.encode("utf-8")).hexdigest()
-    return f"envoy_pyauth:auth:v2:{digest}"
+    return f"envoy_pyauth:auth:v3:{digest}"
 
 
 def _cache_timeout(auth_header: str) -> int:
