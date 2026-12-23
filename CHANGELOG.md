@@ -9,7 +9,7 @@
 Releases before `v2.0.0` are not covered here: this file was written to close the gap that
 was blocking consumers held at `v2.0.0` from scoping a move to `v3.0.0`.
 
-## 4.1.0: unreleased
+## 4.1.0: 2026-12-23 (tag `v4.1.0`)
 
 ### Changed
 
