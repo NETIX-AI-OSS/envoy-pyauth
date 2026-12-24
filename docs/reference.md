@@ -28,7 +28,7 @@ Auth URL behavior:
 
 Assignment behavior:
 
-- On success with a valid identity envelope: `request.envoy = api_response.json()`.
+- On success with a valid identity envelope: `request.envoy` is the response JSON, with `permissions` as a list.
 - On request errors: warning log, then `request.envoy = None`.
 - On outer exception: warning log and returns `None`.
 
@@ -127,8 +127,8 @@ that goes unnoticed.
 
 Narrows related-field querysets to the caller's Envoy scope via a
 `scoped_related_fields = {field_name: org_traversal}` map, so a write payload cannot reference
-another organization's row. Follows the caller's isolation flag, so an isolated org can no
-longer name org-0 primitives in a payload.
+another organization's row. Scopes through `EnvoyQueryFilter`, so a tenant caller cannot name
+org-0 primitives in a payload.
 
 ### `scoped_object_or_error(request, model, pk, *, field_name="organization_id")`
 
@@ -220,4 +220,4 @@ Note:
 - Middleware auth call failures: logged warning, `request.envoy` becomes `None`.
 - Missing/malformed decorator identity: HTTP 401 response.
 - Authenticated permission/service mismatch: HTTP 403 response.
-- Query filter missing organization key (`KeyError`): returns `.none()`.
+- Query filter missing organization key: returns `.none()`.

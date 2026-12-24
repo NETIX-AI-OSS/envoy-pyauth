@@ -2,13 +2,14 @@
 
 ## Component model
 
-`envoy-pyauth` has three main components:
+`envoy-pyauth` has four main components:
 
 - `AuthorizationMiddleware` (`envoy_pyauth.middleware`)
 - Decorators (`envoy_pyauth.decorator`)
+- DRF permission classes (`envoy_pyauth.permissions`)
 - Query filtering utilities (`envoy_pyauth.utils`)
 
-The middleware is the integration boundary with your auth service. Decorators and query helpers consume the attached context.
+The middleware is the integration boundary with your auth service. Decorators, permission classes and query helpers consume the attached context.
 
 ## Request lifecycle
 
