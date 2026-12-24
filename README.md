@@ -7,7 +7,7 @@ query filtering.
 ## Installation
 
 ```bash
-pip install "envoy-pyauth @ git+https://github.com/NETIX-AI-OSS/envoy-pyauth.git@v4.0.1"
+pip install "envoy-pyauth @ git+https://github.com/NETIX-AI-OSS/envoy-pyauth.git@v4.2.0"
 ```
 
 Or from local source:
