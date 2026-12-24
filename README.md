@@ -94,6 +94,8 @@ queryset = EnvoyQueryFilter.filter_queryset(
 - `ENVOY_AUTH_CACHE_TTL` (optional; hard-capped at 30 seconds)
 - `FILE_LINK_KEYS` (optional, secret): `<id>:<base64 of at least 32 random bytes>[,...]`. The first key signs file
   links, every listed key verifies them. To rotate, put the new key first and drop the old one after 31 days.
+- `FILE_LINK_HOSTS` (optional): `[scheme://]host[:port][,...]`, the static-service hosts whose links are signed. Exact
+  match; without a scheme an entry means https. Empty signs nothing.
 
 `USER_SVC_AUTH` remains an outbound service-client credential. It is deliberately
 not used as a fallback for an inbound request that lacks `Authorization`.

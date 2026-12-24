@@ -15,7 +15,7 @@ from envoy_pyauth import file_links
 from envoy_pyauth.file_links import (
     FileLinkMiddleware,
     link_expiry,
-    sign_links,
+    sign_link,
     strip_links,
 )
 
@@ -29,6 +29,7 @@ NOW = 1_800_000_000
 @pytest.fixture(autouse=True)
 def _keys(monkeypatch):
     monkeypatch.setenv("FILE_LINK_KEYS", NEW)
+    monkeypatch.setenv("FILE_LINK_HOSTS", "static.example.com")
     monkeypatch.setattr(file_links.time, "time", lambda: NOW)
 
 
@@ -50,13 +51,13 @@ def _call(response, *, host="cafm.api.example.com", envoy=None, **request):
 
 
 def test_a_signed_link_keeps_the_end_of_the_url_and_opens_only_its_own_file():
-    signed = sign_links(LINK)
+    signed = sign_link(LINK)
     assert signed.endswith(f"/api/file/{KEY}")
-    assert signed == sign_links(LINK)
+    assert signed == sign_link(LINK)
     decoded = "93705_25539f018113269a_image (1).png"
     expiry = link_expiry(_token(signed), decoded)
     assert 3 * 86400 <= expiry - NOW <= 4 * 86400
-    assert link_expiry(_token(sign_links(LINK, days=30)), decoded) >= NOW + 30 * 86400
+    assert link_expiry(_token(sign_link(LINK, days=30)), decoded) >= NOW + 30 * 86400
     assert link_expiry(_token(signed), "93706_other.png") is None
     key_id, _, signature = _token(signed).split("-", 2)
     for forged in ("", "x", f"{key_id}-{NOW * 2:08x}-{signature}", f"k9-{expiry:08x}-{signature}"):
@@ -65,47 +66,109 @@ def test_a_signed_link_keeps_the_end_of_the_url_and_opens_only_its_own_file():
 
 def test_rotation_keeps_old_links_until_the_old_key_is_removed(monkeypatch):
     monkeypatch.setenv("FILE_LINK_KEYS", OLD)
-    token = _token(sign_links("https://static.example.com/api/file/1_a.pdf"))
+    token = _token(sign_link("https://static.example.com/api/file/1_a.pdf"))
     monkeypatch.setenv("FILE_LINK_KEYS", f"{NEW},{OLD}")
     assert link_expiry(token, "1_a.pdf")
-    assert _token(sign_links("https://static.example.com/api/file/1_a.pdf")).startswith("k2-")
+    assert _token(sign_link("https://static.example.com/api/file/1_a.pdf")).startswith("k2-")
     monkeypatch.setenv("FILE_LINK_KEYS", NEW)
     assert link_expiry(token, "1_a.pdf") is None
 
 
 @pytest.mark.parametrize("value", ["", "k1", "k1:short", "k1:" + base64.b64encode(b"x" * 31).decode()])
 def test_without_a_usable_key_nothing_is_signed_or_accepted(monkeypatch, value):
-    token = _token(sign_links(LINK))
+    token = _token(sign_link(LINK))
     monkeypatch.setenv("FILE_LINK_KEYS", value)
-    assert sign_links(LINK) == LINK
+    assert sign_link(LINK) == LINK
     assert link_expiry(token, "93705_25539f018113269a_image (1).png") is None
 
 
-def test_text_with_several_links_is_signed_and_stripped_back():
-    text = f'see {LINK}. <a href=\\"{LINK}\\">x</a>,{LINK},https://other.example.com/api/file/1_a.png'
-    signed = sign_links(text)
-    assert signed.count("/s/k2-") == 3
-    assert strip_links(signed) == text
-    assert strip_links(quote(signed, safe="")) == quote(text, safe="")
-    assert strip_links("https://static.example.com/s/page/api/file/1_a.png").count("/s/page") == 1
+FOREIGN = [
+    f"https://static.evil.example/api/file/{KEY}",
+    f"https://static.example.com.evil.example/api/file/{KEY}",
+    f"https://static.example.com@evil.example/api/file/{KEY}",
+    f"https://user@static.example.com/api/file/{KEY}",
+    f"https://user:pw@static.example.com/api/file/{KEY}",
+    f"https://static.example.com./api/file/{KEY}",
+    f"https://STATIC.example.com/api/file/{KEY}",
+    f"https://xstatic.example.com/api/file/{KEY}",
+    f"http://static.example.com/api/file/{KEY}",
+    f"https://static.example.com:8443/api/file/{KEY}",
+    f"//static.example.com/api/file/{KEY}",
+    f"https://static.example.com/x/../api/file/{KEY}",
+]
+# Our own link, placed so that following the text sends it to somebody else.
+EMBEDDED = [
+    f"https://evil.example/?u={LINK}",
+    f"https://evil.example/,{LINK}",
+    f"{LINK},https://evil.example/",
+    f'<img src="https://evil.example/?u= {LINK}">',
+    f"<img src='https://evil.example/?u= src=\"{LINK}\"'>",
+    f'https://evil.example/?u="{LINK}"',
+    f"https://evil.example/\\n{LINK}",
+    f'\\"{LINK}',
+    f"see {LINK}",
+    f"{LINK}?u=https://evil.example/",
+    f"{LINK}\n",
+]
+
+
+@pytest.mark.parametrize("value", FOREIGN + EMBEDDED)
+def test_only_a_value_that_is_nothing_but_our_links_is_signed(value):
+    assert sign_link(value) == value
+    row = {"text": value, value: 1, "list": [value], "nested": json.dumps([value])}
+    response, _ = _call(JsonResponse(row))
+    assert b"/s/k2-" not in response.content
+    assert json.loads(response.content) == row
+
+
+@pytest.mark.parametrize(
+    "value",
+    [LINK, f"{LINK},{LINK}", f"{LINK}, {LINK}", f",{LINK},{LINK}", f"{LINK},", json.dumps([LINK, LINK])],
+)
+def test_every_stored_shape_of_our_links_is_signed_and_stripped_back(value):
+    response, _ = _call(JsonResponse({"a": value, "b": [value]}))
+    signed = json.loads(response.content)
+    assert signed["a"] == signed["b"][0] == value.replace(LINK, sign_link(LINK))
+    assert strip_links(signed["a"]) == value
+    assert strip_links(quote(signed["a"], safe="")) == quote(value, safe="")
+
+
+@pytest.mark.parametrize(
+    ("hosts", "signed", "plain"),
+    [
+        ("", None, "https://static.example.com"),
+        ("static.example.com/x", None, "https://static.example.com"),
+        ("Static.example.com", None, "https://static.example.com"),
+        ("a.example, static.example.com:8443", "https://static.example.com:8443", "https://static.example.com"),
+        ("http://localhost:8002", "http://localhost:8002", "https://localhost:8002"),
+    ],
+)
+def test_hosts_come_from_the_configuration(monkeypatch, hosts, signed, plain):
+    monkeypatch.setenv("FILE_LINK_HOSTS", hosts)
+    assert sign_link(f"{plain}/api/file/1_a.png") == f"{plain}/api/file/1_a.png"
+    if signed:
+        assert sign_link(f"{signed}/api/file/1_a.png").startswith(f"{signed}/s/k2-")
+
+
+def test_stripping_leaves_other_paths_alone():
+    other = "https://static.example.com/s/page/api/file/1_a.png"
+    assert strip_links(other) == other
 
 
 def test_an_expired_token_that_was_stored_is_replaced_on_the_way_out(monkeypatch):
     monkeypatch.setattr(file_links.time, "time", lambda: NOW - 90 * 86400)
-    stored = sign_links(LINK)
+    stored = sign_link(LINK)
     monkeypatch.setattr(file_links.time, "time", lambda: NOW)
-    assert sign_links(stored) == sign_links(LINK) != stored
+    assert sign_link(stored) == sign_link(LINK) != stored
 
 
-def test_the_middleware_signs_json_and_csv_for_signed_in_outside_callers():
+def test_the_middleware_signs_json_for_signed_in_outside_callers():
     response, _ = _call(JsonResponse({"photo": LINK}))
-    assert json.loads(response.content)["photo"] == sign_links(LINK)
+    assert json.loads(response.content)["photo"] == sign_link(LINK)
     late = JsonResponse({"photo": LINK})
     late["Content-Length"] = str(len(late.content))
     response, _ = _call(late)
     assert response["Content-Length"] == str(len(response.content))
-    response, _ = _call(HttpResponse(LINK, content_type="text/csv; charset=utf-8"))
-    assert response.content.decode() == sign_links(LINK, days=30)
 
 
 @pytest.mark.parametrize("host", ["cafm-backend:8000", "cafm-backend.backend:8000", "x.backend.svc.cluster.local"])
@@ -141,7 +204,7 @@ def _multipart(link):
 
 
 def test_tokens_are_stripped_from_every_kind_of_request():
-    signed = sign_links(LINK)
+    signed = sign_link(LINK)
     html = {"text": f'<img src="{signed}">'}
     _, request = _call(HttpResponse(), method="POST", data=json.dumps(html), content_type="application/json")
     assert json.loads(request.read()) == {"text": f'<img src="{LINK}">'}
@@ -164,7 +227,7 @@ def test_tokens_are_stripped_from_every_kind_of_request():
 
 
 def test_a_body_that_was_already_read_is_stripped_too():
-    request = RequestFactory().post("/", json.dumps({"a": sign_links(LINK)}), content_type="application/json")
+    request = RequestFactory().post("/", json.dumps({"a": sign_link(LINK)}), content_type="application/json")
     assert request.body
     FileLinkMiddleware(lambda req: HttpResponse()).process_request(request)
     assert json.loads(request.body) == json.loads(request.read()) == {"a": LINK}

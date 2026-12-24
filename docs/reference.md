@@ -176,14 +176,16 @@ Expiring links to static-service files. The stored form is `https://static.<doma
 
 List it last in `MIDDLEWARE`.
 
-- Answers: signs file links in `application/json` (3 to 4 days) and `text/csv` (30 to 31 days) for a signed-in caller.
-  Streaming answers, anonymous callers and callers inside the cluster (`Host` of the form `<service>[.<namespace>]`)
+- Answers: signs file links in JSON for 3 to 4 days for a signed-in caller. A JSON string is signed only when it is
+  nothing but links to `FILE_LINK_HOSTS`: one link, a comma-separated list, or a JSON array of links saved as text. A
+  link inside other text is left alone, because the token would go to whoever wrote the text. Streaming answers, anonymous callers and callers inside the cluster (`Host` of the form `<service>[.<namespace>]`)
   get the answer unchanged. An answer without a file link costs one substring search.
 - Requests: strips tokens from the query string and from JSON, form and multipart (up to 2.5 MB) bodies.
 
-### `sign_links(text, *, days=3)` / `strip_links(text)`
+### `sign_link(value, *, days=3)` / `strip_links(text)`
 
-The same for any text. `sign_links` replaces a token that is already there, so a stored expired one does no harm.
+`sign_link` signs one link or a comma-separated list of links and returns any other value unchanged. It replaces a
+token that is already there, so a stored expired one does no harm. `strip_links` works on any text.
 Expiry is rounded up to a UTC day: the same link is returned all day, by every service.
 
 ### `link_expiry(token, file_key)`
