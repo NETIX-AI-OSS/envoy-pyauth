@@ -34,11 +34,14 @@ Behavior:
 
 ## Multi-tenant queryset scoping pattern
 
-`EnvoyQueryFilter` uses `organization_id` scoping with support for global rows.
+`EnvoyQueryFilter` scopes a tenant caller to rows of its own organization (`organization_id` by default).
 
 Pattern details:
 
-- For scoped requests, query includes `organization_id in [0, request.envoy["organization"]]`.
+- For scoped requests, the query includes only `organization_id in [request.envoy["organization"]]`.
+  Organization `0` (the shared template catalog) is not included; that union was removed in v3.0.0.
+- `include_shared=True` adds organization `0` back for one call. It is never derived from the request.
+- Platform callers (`organization == 0`) keep the unscoped global view.
 - Optional soft-delete filtering controlled by `delete_filter`.
 - Supports model-level entry (`get_queryset`) and queryset-level entry (`filter_queryset`).
 - A missing, incomplete, or unresolved identity returns `.none()`, even when the
