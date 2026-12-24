@@ -9,6 +9,15 @@
 Releases before `v2.0.0` are not covered here: this file was written to close the gap that
 was blocking consumers held at `v2.0.0` from scoping a move to `v3.0.0`.
 
+## 4.2.0: 2026-12-24 (tag `v4.2.0`)
+
+### Added
+
+- `envoy_pyauth.file_links`: expiring links to static-service files. `FileLinkMiddleware` signs file links in JSON and
+  CSV answers and strips the token from requests; `sign_links`, `strip_links` and `link_expiry` do the same for text
+  and for the service that serves the files. Opt-in: nothing changes until a service adds the middleware and sets
+  `FILE_LINK_KEYS`.
+
 ## 4.1.0: 2026-12-23 (tag `v4.1.0`)
 
 ### Changed

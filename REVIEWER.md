@@ -9,6 +9,7 @@ Consumers pin a git tag, directly and through netix-backend. The worst failures 
 - `envoy_pyauth/permissions.py` `HasEnvoy`, `EnvoyActionPermissions`, `resolve_required_permission`, `EnvoyObjectOrgOwnership`, `require_permissions`, `has_permissions`
 - `envoy_pyauth/utils.py` `EnvoyQueryFilter.get_queryset` / `filter_queryset`, `scoped_org_ids`, `TEMPLATE_ORG_ID`
 - `envoy_pyauth/decorator.py` `envoy_auth_exempt`, `envoy_permission`, `envoy_internal_only`; `envoy_pyauth/serializers.py` `ScopedRelatedFieldsMixin`, `scoped_object_or_error`; `envoy_pyauth/cloning.py` org-key helpers
+- `envoy_pyauth/file_links.py` `FileLinkMiddleware`, `sign_links`, `strip_links`, `link_expiry`; anonymous answers are never signed, a token covers one file key
 - `formal/tenant-isolation/` Z3 model (`check.py`) and generated `cases.json`, replayed by `tests/test_formal_tenant_isolation.py`
 - `tests/test_<module>.py`, `tests/conftest.py`; release metadata: `pyproject.toml` `version`, `CHANGELOG.md`, `requirements.txt`
 

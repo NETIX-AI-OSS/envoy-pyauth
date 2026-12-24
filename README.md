@@ -92,6 +92,8 @@ queryset = EnvoyQueryFilter.filter_queryset(
 - `USER_AUTH_SVC_URL` (optional, default:
   `http://user-management-auth.backend:8001`)
 - `ENVOY_AUTH_CACHE_TTL` (optional; hard-capped at 30 seconds)
+- `FILE_LINK_KEYS` (optional, secret): `<id>:<base64 of at least 32 random bytes>[,...]`. The first key signs file
+  links, every listed key verifies them. To rotate, put the new key first and drop the old one after 31 days.
 
 `USER_SVC_AUTH` remains an outbound service-client credential. It is deliberately
 not used as a fallback for an inbound request that lacks `Authorization`.

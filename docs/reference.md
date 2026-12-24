@@ -167,6 +167,30 @@ happen.
 
 `0`.
 
+## Module: `envoy_pyauth.file_links`
+
+Expiring links to static-service files. The stored form is `https://static.<domain>/api/file/<key>`, the signed form is
+`https://static.<domain>/s/<key id>-<expiry>-<HMAC>/api/file/<key>`. A token covers one file key.
+
+### `class FileLinkMiddleware(MiddlewareMixin)`
+
+List it last in `MIDDLEWARE`.
+
+- Answers: signs file links in `application/json` (3 to 4 days) and `text/csv` (30 to 31 days) for a signed-in caller.
+  Streaming answers, anonymous callers and callers inside the cluster (`Host` of the form `<service>[.<namespace>]`)
+  get the answer unchanged. An answer without a file link costs one substring search.
+- Requests: strips tokens from the query string and from JSON, form and multipart (up to 2.5 MB) bodies.
+
+### `sign_links(text, *, days=3)` / `strip_links(text)`
+
+The same for any text. `sign_links` replaces a token that is already there, so a stored expired one does no harm.
+Expiry is rounded up to a UTC day: the same link is returned all day, by every service.
+
+### `link_expiry(token, file_key)`
+
+Unix time until which the token opens the (decoded) key, or `None` when it was not issued for it. Compare the result
+with the clock.
+
 ## Module: `envoy_pyauth.common`
 
 ### `DJANGO_DEBUG`
