@@ -7,13 +7,13 @@ query filtering.
 ## Installation
 
 ```bash
-pip install "envoy-pyauth @ git+https://github.com/NETIX-AI-OSS/envoy-pyauth.git@v4.2.0"
+uv add --raw "envoy-pyauth @ git+https://github.com/NETIX-AI-OSS/envoy-pyauth.git@v4.2.0"
 ```
 
-Or from local source:
+For development in a local checkout, run the following from the repository root.
 
 ```bash
-pip install -e .
+uv sync --locked
 ```
 
 ## Quickstart
