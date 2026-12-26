@@ -13,7 +13,7 @@ organization's rows to another in every consuming service.
 
 Read `REVIEWER.md`: it holds the rules a reviewer applies here. Treat every `INV-n` as a
 constraint.
-Behaviour is described in `docs/reference.md` and `docs/patterns.md`; the scoping proof is in
+Behaviour is described in `docs/reference.md`; the scoping proof is in
 `formal/tenant-isolation/README.md`.
 
 ## Commands
