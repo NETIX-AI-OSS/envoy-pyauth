@@ -5,10 +5,6 @@ scopes which row a write may *touch*. Neither covers the third case: a write who
 *references* another organization's row (``POST {"asset": <other org's id>}``). DRF's
 ``PrimaryKeyRelatedField`` resolves against the full table, so the reference is accepted and
 the foreign row is silently pulled into the caller's org.
-
-This module generalizes the two hand-rolled versions of that check that grew in-tree
-(asset-service's ``ScopedRelatedFieldsMixin`` and user-management's ``validate_groups_scope`` /
-``validate_designation_scope``) so services can drop their copies at their next pin bump.
 """
 
 from __future__ import annotations
@@ -29,7 +25,7 @@ def session_customer_filter() -> bool:
     """The service's ``SESSION_CUSTOMER_FILTER`` setting, defaulting to enabled.
 
     Defaulting to ``True`` matters: a service that forgets the setting gets scoping rather
-    than a silent fleet-wide bypass (F8).
+    than a silent fleet-wide bypass.
     """
     return bool(getattr(settings, "SESSION_CUSTOMER_FILTER", True))
 
@@ -41,10 +37,8 @@ class ScopedRelatedFieldsMixin:
     ``organization_id`` from that field's model, e.g. ``asset`` scopes on ``organization_id``
     while ``meter`` scopes on ``asset__organization_id``.
 
-    The scoped queryset follows the caller's isolation flag: while the org still reads the
-    shared catalog, org-0 template rows remain referenceable; once the org is isolated, they
-    are not, which is exactly the guarantee Phase 3's repoint depends on, since a payload that
-    can still name an org-0 primitive can re-introduce the references the repoint just removed.
+    A tenant can reference only its own organization's rows; org-0 template rows are not
+    referenceable. Platform callers are unscoped.
     """
 
     scoped_related_fields: ClassVar[dict[str, str]] = {}

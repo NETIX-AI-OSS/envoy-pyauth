@@ -149,7 +149,7 @@ def test_the_model_carries_the_code_constants():
     rejected = ast.literal_eval(re.search(r'organization in (\(None, "", "bogus"\))', source).group(1))
     assert set(rejected) == {None, "", "bogus"} and 'REJECTED = ("missing", "none", "empty", "bogus")' in check
     assert 'str(envoy["organization"]) == str(TEMPLATE_ORG_ID)' in source
-    assert source.count("if not session_customer_filter or ") == 2
+    assert source.count("if not session_customer_filter or ") == 1
     assert source.count("return [TEMPLATE_ORG_ID, org_id] if include_shared else [org_id]") == 1
     names = {
         target.id: node.value
