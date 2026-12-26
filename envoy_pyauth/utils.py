@@ -1,4 +1,4 @@
-from typing import Any, cast
+from typing import Any, TypeGuard, cast
 
 from django.db.models import Q, QuerySet
 
@@ -7,6 +7,20 @@ from .types import EnvoyHttpRequest
 #: Organization id of the platform template catalog. Platform callers act as this organization
 #: to edit the shared templates; tenant callers no longer read it (see the module note below).
 TEMPLATE_ORG_ID = 0
+
+
+def _organization_unresolved(organization: Any) -> bool:
+    """Whether ``/auth/me/`` named no organization; a tuple, so an unhashable value compares instead of raising."""
+    return organization in (None, "", "bogus")
+
+
+def _is_complete_identity(identity: Any) -> TypeGuard[dict[str, Any]]:
+    """The minimum trusted envelope: a dict with a resolved organization and a collection of permissions."""
+    return (
+        isinstance(identity, dict)
+        and not _organization_unresolved(identity.get("organization"))
+        and isinstance(identity.get("permissions"), (list, tuple, set, frozenset))
+    )
 
 
 def organization_is_isolated(request: EnvoyHttpRequest | None) -> bool:
@@ -49,10 +63,7 @@ class EnvoyQueryFilter:
     @staticmethod
     def _identity(request: EnvoyHttpRequest | None) -> dict[str, Any] | None:
         envoy = getattr(request, "envoy", None) if request is not None else None
-        if not isinstance(envoy, dict):
-            return None
-        organization = envoy.get("organization")
-        if organization in (None, "", "bogus"):
+        if not isinstance(envoy, dict) or _organization_unresolved(envoy.get("organization")):
             return None
         return envoy
 

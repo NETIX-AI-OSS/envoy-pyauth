@@ -5,6 +5,8 @@ from typing import Any, TypeVar, cast
 from rest_framework import status
 from rest_framework.response import Response
 
+from .utils import _is_complete_identity
+
 F = TypeVar("F", bound=Callable[..., Any])
 
 
@@ -20,14 +22,9 @@ def _request_from_call(args: tuple[Any, ...], kwargs: dict[str, Any]) -> Any:
 
 
 def _permissions(identity: Any) -> frozenset[str] | None:
-    if not isinstance(identity, dict):
+    if not _is_complete_identity(identity):
         return None
-    if identity.get("organization") in (None, "", "bogus"):
-        return None
-    values = identity.get("permissions")
-    if not isinstance(values, (list, tuple, set, frozenset)):
-        return None
-    return frozenset(str(value) for value in values)
+    return frozenset(str(value) for value in identity["permissions"])
 
 
 def _true(value: Any) -> bool:

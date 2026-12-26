@@ -14,6 +14,7 @@ from django.http import HttpResponseBase
 from django.utils.deprecation import MiddlewareMixin
 
 from .types import EnvoyHttpRequest
+from .utils import _is_complete_identity
 
 logger = logging.getLogger(__name__)
 
@@ -111,14 +112,10 @@ def _cache_timeout(auth_header: str) -> int:
 
 def _identity_payload(value: Any) -> dict[str, Any] | None:
     """Validate the minimum ``/auth/me/`` contract before trusting or caching it."""
-    if not isinstance(value, dict):
-        return None
-    organization = value.get("organization")
-    permissions = value.get("permissions")
-    if organization in (None, "", "bogus") or not isinstance(permissions, (list, tuple, set, frozenset)):
+    if not _is_complete_identity(value):
         return None
     payload = dict(value)
-    payload["permissions"] = list(permissions)
+    payload["permissions"] = list(value["permissions"])
     return payload
 
 

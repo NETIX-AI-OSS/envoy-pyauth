@@ -6,6 +6,8 @@ from collections.abc import Iterable
 
 from rest_framework.permissions import SAFE_METHODS, BasePermission
 
+from .utils import _is_complete_identity
+
 
 def _envoy_permissions(request) -> frozenset[str]:
     """The caller's canonical permission codenames (empty when unauthenticated)."""
@@ -20,12 +22,7 @@ def _envoy_permissions(request) -> frozenset[str]:
 
 def _has_envoy_identity(request) -> bool:
     """Return whether the request carries the minimum trusted identity envelope."""
-    envoy = getattr(request, "envoy", None)
-    return (
-        isinstance(envoy, dict)
-        and envoy.get("organization") not in (None, "", "bogus")
-        and isinstance(envoy.get("permissions"), (list, tuple, set, frozenset))
-    )
+    return _is_complete_identity(getattr(request, "envoy", None))
 
 
 _WRITE_VERB_BY_ACTION = {
