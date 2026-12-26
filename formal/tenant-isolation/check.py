@@ -58,7 +58,7 @@ class Inputs:
 
 
 def model(x: Inputs, mutant: str = "none") -> dict:
-    """Outcome of EnvoyQueryFilter.get_queryset / filter_queryset (utils.py:50-125) as Z3 terms."""
+    """Outcome of EnvoyQueryFilter._scoped, the body of get_queryset and filter_queryset, as Z3 terms."""
     k = x.kind
     identity_none = z3.Or(x.shape != S["dict"], z3.Or(*(k == K[r] for r in REJECTED)))
     str_is_zero = z3.And(z3.Or(k == K["int"], k == K["digits"]), x.n == TEMPLATE_ORG_ID)

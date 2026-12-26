@@ -63,6 +63,27 @@ class EnvoyQueryFilter:
         return queryset.all()
 
     @classmethod
+    def _scoped(
+        cls,
+        request: EnvoyHttpRequest | None,
+        queryset: Any,
+        session_customer_filter: bool,
+        field_name: str,
+        delete_filter: bool,
+        include_shared: bool | None,
+    ) -> QuerySet[Any]:
+        """The one scoping rule behind both public methods; ``queryset`` may be a model manager."""
+        envoy = cls._identity(request)
+        if envoy is None:
+            return queryset.none()
+        if not session_customer_filter or str(envoy["organization"]) == str(TEMPLATE_ORG_ID):
+            return cls._unscoped(queryset, delete_filter)
+        org_ids = scoped_org_ids(request, include_shared)
+        if delete_filter:
+            return queryset.filter(Q(**{f"{field_name}__in": org_ids, "is_deleted": False})).order_by("id")
+        return queryset.filter(Q(**{f"{field_name}__in": org_ids}))
+
+    @classmethod
     def get_queryset(
         cls,
         request: EnvoyHttpRequest | None,
@@ -72,28 +93,7 @@ class EnvoyQueryFilter:
         delete_filter: bool = True,
         include_shared: bool | None = None,
     ) -> QuerySet[Any]:
-        envoy = cls._identity(request)
-        if envoy is None:
-            return model.objects.none()
-        if not session_customer_filter or str(envoy["organization"]) == str(TEMPLATE_ORG_ID):
-            return cls._unscoped(model.objects, delete_filter)
-        org_ids = scoped_org_ids(request, include_shared)
-        if delete_filter:
-            return model.objects.filter(
-                Q(
-                    **{
-                        f"{field_name}__in": org_ids,
-                        "is_deleted": False,
-                    }
-                )
-            ).order_by("id")
-        return model.objects.filter(
-            Q(
-                **{
-                    f"{field_name}__in": org_ids,
-                }
-            )
-        )
+        return cls._scoped(request, model.objects, session_customer_filter, field_name, delete_filter, include_shared)
 
     @classmethod
     def filter_queryset(
@@ -105,21 +105,4 @@ class EnvoyQueryFilter:
         delete_filter: bool = True,
         include_shared: bool | None = None,
     ) -> QuerySet[Any]:
-        envoy = cls._identity(request)
-        if envoy is None:
-            return queryset.none()
-        if not session_customer_filter or str(envoy["organization"]) == str(TEMPLATE_ORG_ID):
-            return cls._unscoped(queryset, delete_filter)
-        org_ids = scoped_org_ids(request, include_shared)
-        if delete_filter:
-            return queryset.filter(
-                Q(
-                    **{f"{field_name}__in": org_ids},
-                    is_deleted=False,
-                )
-            ).order_by("id")
-        return queryset.filter(
-            Q(
-                **{f"{field_name}__in": org_ids},
-            )
-        )
+        return cls._scoped(request, queryset, session_customer_filter, field_name, delete_filter, include_shared)

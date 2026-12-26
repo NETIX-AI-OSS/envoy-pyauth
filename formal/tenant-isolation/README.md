@@ -30,7 +30,7 @@ bounded scope), and its Python bindings give the AllSAT enumeration and the case
 | `delete_filter` | boolean | `True`, `False` |
 | `include_shared` | truthiness | `None`, `False`, `True` |
 | `is_superuser` in the identity | boolean, never read | absent, `True` |
-| method | both, identical branches | `get_queryset(model)`, `filter_queryset(Model.objects.all())` |
+| method | both, one shared body | `get_queryset(model)`, `filter_queryset(Model.objects.all())` |
 | row | any `(organization_id, is_deleted)` (Z3) | orgs `0, 1, 7, 8, -3`, deleted and live, behind a real `ForeignKey` |
 
 The model's one assumption about Django is the lookup's coercion: `organization_id__in=[v]` runs the target field's
