@@ -1,18 +1,14 @@
 # EnvoyQueryFilter tenant isolation: Z3 model
 
-`check.py` models every branch of `EnvoyQueryFilter.get_queryset` and `filter_queryset` (`envoy_pyauth/utils.py`) on
-`main` at `9c09e01`, proves tenant isolation for unbounded organization ids and row sets, enumerates every input that
-gets the unscoped queryset, and writes `cases.json`, the table `tests/test_formal_tenant_isolation.py` replays against
+`check.py` models every branch of `EnvoyQueryFilter.get_queryset` and `filter_queryset` (`envoy_pyauth/utils.py`),
+proves tenant isolation for unbounded organization ids and row sets, enumerates every input that gets the unscoped
+queryset, and writes `cases.json`, the table `tests/test_formal_tenant_isolation.py` replays against
 the real filter on an in-memory SQLite table.
 
-`main` is `v3.0.0-26-g9c09e01`. Tag `v4.0.0` (`59e7372`) is not an ancestor of `main`, but `git diff v4.0.0 main` over
-`envoy_pyauth/` touches only a docstring in `utils.py` (a dash) and copy in `cloning.py` and `serializers.py`: for
-`utils.py`, `middleware.py` and `permissions.py` this model describes `v4.0.0` as well.
-
 ```sh
-uv run --with z3-solver==5.5.0 python formal/tenant-isolation/check.py        # 0.4 s; exits 1 if a result or cases.json differs
+uv run --with z3-solver==5.5.0 python formal/tenant-isolation/check.py        # exits 1 if a result or cases.json differs
 uv run --with z3-solver==5.5.0 python formal/tenant-isolation/check.py --write  # regenerate cases.json after a model change
-uv run pytest tests/test_formal_tenant_isolation.py                             # 1.2 s, no z3 needed
+uv run pytest tests/test_formal_tenant_isolation.py                             # no z3 needed
 ```
 
 Z3 rather than Alloy: Z3 proves the property for every integer organization id and every row (Alloy only checks a
@@ -43,18 +39,18 @@ each over every concrete value, both methods, both dict types and both `is_super
 
 | Model term | Code (`envoy_pyauth/utils.py` unless named) | Branch |
 |---|---|---|
-| `identity_none`, `missing` | `50-57` (`_identity`) | no request (`51`), `envoy` not a `dict` (`52-53`), `organization` `None`/`""`/`"bogus"` or absent via `.get` (`54-56`) |
-| `none` | `76-77`, `109-110` | `model.objects.none()` / `queryset.none()` |
-| `platform`, `str_is_zero` | `78-79`, `111-112` | `not session_customer_filter` or `str(organization) == "0"` |
-| `unscoped`, `live` | `60-63` (`_unscoped`) | `is_deleted=False` and `order_by("id")` with `delete_filter`, else `.all()` |
-| `in_scope`, `shared` | `23-34` (`scoped_org_ids`), `80`, `113` | `[0, org]` when `include_shared` is truthy, else `[org]`; the raw value goes into the lookup |
-| `scoped`, `live` | `81-96`, `114-125` | `field__in` plus `is_deleted=False` with `delete_filter` |
+| `identity_none`, `missing` | `_identity`, `_organization_unresolved` | no request, `envoy` not a `dict`, `organization` `None`/`""`/`"bogus"` or absent via `.get` |
+| `none` | `_scoped`, no identity | `model.objects.none()` / `queryset.none()` |
+| `platform`, `str_is_zero` | `_scoped`, platform test | `not session_customer_filter` or `str(organization) == "0"` |
+| `unscoped`, `live` | `_unscoped` | `is_deleted=False` and `order_by("id")` with `delete_filter`, else `.all()` |
+| `in_scope`, `shared` | `scoped_org_ids`, called by `_scoped` | `[0, org]` when `include_shared` is truthy, else `[org]`; the raw value goes into the lookup |
+| `scoped`, `live` | `_scoped`, final filter | `field__in` plus `is_deleted=False` with `delete_filter` |
 | `coerces`, `error` | Django `IntegerField.get_prep_value` via the `ForeignKey` target | `int(v)`, else `ValueError`/`TypeError` from `filter()` |
-| `TEMPLATE_ORG_ID` | `9` | |
-| identity source | `middleware.py:25-47`, `50-68`, `93-103` | `request.envoy` is the validated `/auth/me/` payload, cached up to 30 s, or `None` on any failure; exempt views get `None` |
+| `TEMPLATE_ORG_ID` | `TEMPLATE_ORG_ID` | `0` |
+| identity source | `middleware.py`: `AuthorizationMiddleware.process_view`, `_resolve`, `_identity_payload` | `request.envoy` is the validated `/auth/me/` payload, cached up to 30 s, or `None` on any failure; exempt views get `None` |
 
-`permissions.py` gates requests on the same identity (`_has_envoy_identity`, `21-28`, also requires a `permissions`
-list) but never touches querysets; `EnvoyObjectOrgOwnership` (`94-110`) exempts org `0` and `is_superuser == "true"` for
+`permissions.py` gates requests on the same identity (`_has_envoy_identity` also requires a `permissions`
+collection) but never touches querysets; `EnvoyObjectOrgOwnership` exempts org `0` and `is_superuser == "true"` for
 writes on single objects, which is outside this model.
 
 ### Abstracted away
@@ -75,7 +71,7 @@ writes on single objects, which is outside this model.
 | `FailClosed` | a missing or malformed identity reads no rows | violated, see finding 2 |
 | `FailClosedFilterOn` | the same with the filter on | violated: `padded`, `bool`, `float` |
 
-Whole script: 0.37 s for 11 checks, 3 AllSAT enumerations and 168 case evaluations.
+The script runs 11 checks, 3 AllSAT enumerations and 168 case evaluations.
 
 ## The unscoped inputs (deliverable)
 
