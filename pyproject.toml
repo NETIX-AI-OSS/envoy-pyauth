@@ -26,26 +26,14 @@ dependencies = [
 ]
 version = "4.2.0"
 
-[tool.black]
-line-length = 120
-target-version = ["py314"]
-
 [dependency-groups]
 dev = [
-    "black>=26.1.0",
     "django-stubs>=5.2.0",
     "mypy>=1.13",
     "pre-commit>=4.5.0",
     "pytest>=9.0.0",
     "ruff>=0.9.10",
 ]
-
-
-# [project.scripts]
-# my-script = "my_package.module:function"
-
-# ... other project metadata fields as specified in:
-#     https://packaging.python.org/en/latest/specifications/declaring-project-metadata/
 
 [tool.mypy]
 python_version = "3.14"
@@ -64,6 +52,9 @@ django_settings_module = "envoy_pyauth.mypy_settings"
 [tool.pyright]
 venvPath = "."
 venv = ".venv"
+
+[tool.ruff]
+line-length = 120
 
 [tool.ruff.lint]
 # Hyphenated checkout dir: Ruff flags valid imports as bad module names.

@@ -61,11 +61,7 @@ queryset = EnvoyQueryFilter.filter_queryset(
 
 ## Documentation
 
-- [Documentation Home](docs/index.md)
-- [Use Cases](docs/use-cases.md)
-- [Architecture](docs/architecture.md)
-- [Patterns](docs/patterns.md)
-- [API Reference](docs/reference.md)
+See the [API Reference](docs/reference.md).
 
 ## Behavior Notes
 

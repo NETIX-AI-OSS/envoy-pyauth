@@ -43,6 +43,28 @@ Positive cache behavior:
 
 `DJANGO_DEBUG` never injects identity and never changes this behavior.
 
+## Identity envelope: `request.envoy`
+
+The JSON object returned by `/auth/me/`, or `None` when no valid identity was resolved.
+
+Required keys; a payload without them is rejected:
+
+- `organization`: the caller's organization id. `0` is the global/system organization: its callers get the unscoped
+  view and edit the template catalog.
+- `permissions`: a list of permission codenames.
+
+Optional keys the library reads:
+
+- `is_superuser`: true lets the caller write objects of any organization (`EnvoyObjectOrgOwnership`). It does not
+  widen queryset scoping.
+- `is_platform_internal`: true admits the caller to `@envoy_internal_only()` endpoints.
+- `user_type` and `service_name`: `user_type` `"service"` with a `service_name` listed in `allowed_services` admits a
+  named service to an `@envoy_internal_only()` endpoint.
+- `username` and `user_id`: used only to recognize the legacy platform-internal envelope.
+
+The auth service may also return `site_id`, `groups` and `feature_flags`. They are passed through unchanged; the
+library does not read them.
+
 ## Module: `envoy_pyauth.decorator`
 
 ### `envoy_permission(permission_name)`
@@ -69,6 +91,12 @@ Behavior:
 - All other identities return 403.
 - The legacy user-management platform-internal envelope (`user_id=0`, organization 0,
   superuser, username `platform_internal`) is accepted for rollout compatibility.
+
+```python
+@envoy_internal_only(allowed_services=("example-service",))
+def post(self, request):
+    ...
+```
 
 ## Module: `envoy_pyauth.utils`
 
