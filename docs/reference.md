@@ -168,59 +168,6 @@ not visible to the caller.
 The shared message for both "not yours" and "not there", so cross-tenant probes cannot tell
 the two apart.
 
-## Module: `envoy_pyauth.cloning`
-
-Conventions shared by every service that clones the org-0 template catalog.
-
-### `org_key(name, org_id)` / `org_prefix(org_id)`
-
-Machine-key prefixing: `org_key("fire_alarm_systems", 3)` is `"nc3_fire_alarm_systems"`.
-Idempotent, and re-homing replaces rather than nests (`nc3_x` cloned into org 5 is `nc5_x`).
-Applies to identifier columns (`name`, `key`, `code`, `slug`, `path`) only, display columns
-are copied byte-identical, because display names are the cross-service name contract.
-
-### `base_key(name)` / `key_owner(name)` / `is_org_key(name, org_id)`
-
-Inverse helpers: the template-relative key, the owning organization (or `None`), and a
-membership test.
-
-### `PROVENANCE_FIELDS`
-
-`("cloned_from_id", "template_revision", "is_customized")`, the columns every cloneable model
-gains. Plain columns rather than foreign keys: the sources are multi-table-inherited in
-asset-service, and a cascade from a template onto live tenant rows is precisely what must not
-happen.
-
-### `TEMPLATE_ORG_ID`
-
-`0`.
-
-## Module: `envoy_pyauth.file_links`
-
-Expiring links to static-service files. The stored form is `https://static.<domain>/api/file/<key>`, the signed form is
-`https://static.<domain>/s/<key id>-<expiry>-<HMAC>/api/file/<key>`. A token covers one file key.
-
-### `class FileLinkMiddleware(MiddlewareMixin)`
-
-List it last in `MIDDLEWARE`.
-
-- Answers: signs file links in JSON for 3 to 4 days for a signed-in caller. A JSON string is signed only when it is
-  nothing but links to `FILE_LINK_HOSTS`: one link, a comma-separated list, or a JSON array of links saved as text. A
-  link inside other text is left alone, because the token would go to whoever wrote the text. Streaming answers, anonymous callers and callers inside the cluster (`Host` of the form `<service>[.<namespace>]`)
-  get the answer unchanged. An answer without a file link costs one substring search.
-- Requests: strips tokens from the query string and from JSON, form and multipart (up to 2.5 MB) bodies.
-
-### `sign_link(value, *, days=3)` / `strip_links(text)`
-
-`sign_link` signs one link or a comma-separated list of links and returns any other value unchanged. It replaces a
-token that is already there, so a stored expired one does no harm. `strip_links` works on any text.
-Expiry is rounded up to a UTC day: the same link is returned all day, by every service.
-
-### `link_expiry(token, file_key)`
-
-Unix time until which the token opens the (decoded) key, or `None` when it was not issued for it. Compare the result
-with the clock.
-
 ## Module: `envoy_pyauth.common`
 
 ### `DJANGO_DEBUG`
@@ -237,11 +184,6 @@ Use module-level imports:
 - `from envoy_pyauth.middleware import AuthorizationMiddleware`
 - `from envoy_pyauth.decorator import envoy_permission, envoy_internal_only`
 - `from envoy_pyauth.utils import EnvoyQueryFilter`
-
-Note:
-
-- This repository also contains a top-level `__init__.py` (outside the package directory)
-  with re-exports, but consumer code should prefer package-module imports above.
 
 ## Failure-mode behavior summary
 

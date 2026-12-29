@@ -8,8 +8,7 @@ Consumers pin a git tag, directly and through netix-backend. The worst failures 
 - `envoy_pyauth/middleware.py` `AuthorizationMiddleware`, `_resolve` (cache then `_fetch_me`, `_exchange_haystack_key`), `_cache_key`, `_seal`, `_open_cached`, `_cache_timeout`, `_identity_payload`
 - `envoy_pyauth/permissions.py` `HasEnvoy`, `EnvoyActionPermissions`, `resolve_required_permission`, `EnvoyObjectOrgOwnership`, `require_permissions`, `has_permissions`
 - `envoy_pyauth/utils.py` `EnvoyQueryFilter.get_queryset` / `filter_queryset`, `scoped_org_ids`, `TEMPLATE_ORG_ID`
-- `envoy_pyauth/decorator.py` `envoy_auth_exempt`, `envoy_permission`, `envoy_internal_only`; `envoy_pyauth/serializers.py` `ScopedRelatedFieldsMixin`, `scoped_object_or_error`; `envoy_pyauth/cloning.py` org-key helpers
-- `envoy_pyauth/file_links.py` `FileLinkMiddleware`, `sign_link`, `strip_links`, `link_expiry`; anonymous answers are never signed, a token covers one file key, and only a value that is nothing but links to `FILE_LINK_HOSTS` is signed
+- `envoy_pyauth/decorator.py` `envoy_auth_exempt`, `envoy_permission`, `envoy_internal_only`; `envoy_pyauth/serializers.py` `ScopedRelatedFieldsMixin`, `scoped_object_or_error`
 - `formal/tenant-isolation/` Z3 model (`check.py`) and generated `cases.json`, replayed by `tests/test_formal_tenant_isolation.py`
 - `tests/test_<module>.py`, `tests/conftest.py`; release metadata: `pyproject.toml` `version`, `CHANGELOG.md`, `uv.lock`
 
@@ -35,7 +34,6 @@ Consumers pin a git tag, directly and through netix-backend. The worst failures 
 ## Cross-repo contracts
 - Every backend service pins this repo as a git tag in its `pyproject.toml`, imports `EnvoyQueryFilter`, the permission classes and decorators directly, and patches `EnvoyQueryFilter.get_queryset` in tests. netix-backend wraps the same API and feature-probes `include_shared`.
 - The `/auth/me/` response shape (`organization`, `permissions`, `is_superuser`, `is_platform_internal`, `user_type`, `service_name`) and the `/auth/scram/api-key-login/` exchange (`apiKey` in, `authToken` out) are owned by user-management. `USER_AUTH_SVC_URL`, `ENVOY_AUTH_TIMEOUT` and `ENVOY_AUTH_CACHE_TTL` are read from each service's ConfigMap.
-- `cloning.py` key and provenance conventions are shared with netix-backend's `cloning` module and must stay identical.
 
 ## Verify
 Precondition: `uv sync --locked --all-groups`.
@@ -46,8 +44,8 @@ Precondition: `uv sync --locked --all-groups`.
 
 ## Do not flag
 - `except A, B, C:` without parentheses in `middleware.py`: valid Python 3.14 syntax.
-- The `"bogus"` sentinel; `TEMPLATE_ORG_ID` defined in both `utils.py` and `cloning.py`.
+- The `"bogus"` sentinel.
 - `organization_is_isolated` always truthy and the `include_shared` parameter: kept for compatibility.
 - The nine `xfail(strict=True)` cases in `tests/test_formal_tenant_isolation.py`: a recorded known weakness, not a new bug.
-- The root `__init__.py` and `ignore = ["N999"]`; `# pragma: no cover` on the defensive `except` in `process_view`.
+- `ignore = ["N999"]`; `# pragma: no cover` on the defensive `except` in `process_view`.
 - The reconstructed-history note at the top of `CHANGELOG.md`; `uv.lock`.
