@@ -138,7 +138,7 @@ test has no concrete values for.
 
 - `middleware.py` beyond the identity it produces: the `/auth/me/` contract, the 30 s positive cache (a revoked or moved
   identity keeps its scope up to 30 s), the haystack API-key exchange.
-- `organization_is_isolated` (returns `bool(envoy)`, unused for scoping) and `cloning.py`.
+- `organization_is_isolated` (returns `bool(envoy)`, unused for scoping).
 - Callers: which views pass `delete_filter=False`, `include_shared=True` or a custom `field_name`, and whether every
   service view goes through the filter at all.
 - Non-integer organization columns and database backends other than SQLite (Postgres applies the same `int()` before

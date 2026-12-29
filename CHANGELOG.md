@@ -9,6 +9,14 @@
 Releases before `v2.0.0` are not covered here: this file was written to close the gap that
 was blocking consumers held at `v2.0.0` from scoping a move to `v3.0.0`.
 
+## 5.0.0: 2026-12-29 (tag `v5.0.0`)
+
+### Removed: BREAKING
+
+- `envoy_pyauth.cloning`: removed unused org-key and provenance helpers (now provided by `netix_backend.cloning`).
+- `envoy_pyauth.file_links`: removed unused file-link signing helpers and `FileLinkMiddleware`.
+- Top-level `__init__.py`: removed stray root re-export file outside the `envoy_pyauth` package.
+
 ## 4.2.0: 2026-12-24 (tag `v4.2.0`)
 
 ### Added
