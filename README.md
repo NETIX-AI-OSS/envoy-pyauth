@@ -7,7 +7,7 @@ query filtering.
 ## Installation
 
 ```bash
-uv add --raw "envoy-pyauth @ git+https://github.com/NETIX-AI-OSS/envoy-pyauth.git@v4.2.0"
+uv add --raw "envoy-pyauth @ git+https://github.com/NETIX-AI-OSS/envoy-pyauth.git@v5.0.0"
 ```
 
 For development in a local checkout, run the following from the repository root.
@@ -111,6 +111,13 @@ not used as a fallback for an inbound request that lacks `Authorization`.
 - Before upgrading consumers, grant the existing view codenames to intended
   roles and mark deliberately ungated authenticated reads with
   `allow_ungated_safe_methods = True`.
+
+## Upgrading to 5.0
+
+- Python 3.15 is now required (`>=3.15,<4.0`). Consumers still on Python 3.14
+  should stay on `v4.2.0`.
+- Removed the unused `envoy_pyauth.cloning` and `envoy_pyauth.file_links`
+  modules along with the stray top-level `__init__.py`.
 
 ## License
 
