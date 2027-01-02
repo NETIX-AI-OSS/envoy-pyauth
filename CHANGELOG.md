@@ -9,13 +9,12 @@
 Releases before `v2.0.0` are not covered here: this file was written to close the gap that
 was blocking consumers held at `v2.0.0` from scoping a move to `v3.0.0`.
 
-## Unreleased
+## 5.0.0: 2026-12-29 (tag `v5.0.0`)
 
 ### Changed: BREAKING
 
-- The minimum supported Python is 3.15 (was 3.14). Stay on the previous tag to keep using 3.14.
-
-## 5.0.0: 2026-12-29 (tag `v5.0.0`)
+- The minimum supported Python is 3.15 (was 3.14). Set `requires-python` to `>=3.15` before moving the pin, or stay on
+  `v4.2.0` to keep using 3.14.
 
 ### Removed: BREAKING
 
