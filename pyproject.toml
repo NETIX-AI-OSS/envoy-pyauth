@@ -9,7 +9,7 @@ packages = ["envoy_pyauth"]
 name = "envoy-pyauth"
 description = "Envoy Python Authentication Library"
 readme = "README.md"
-requires-python = ">=3.14,<4.0"
+requires-python = ">=3.15,<4.0"
 keywords = ["envoy", "python", "authentication"]
 license = "AGPL-3.0-only"
 classifiers = [
@@ -35,7 +35,7 @@ dev = [
 ]
 
 [tool.mypy]
-python_version = "3.14"
+python_version = "3.15"
 files = ["envoy_pyauth"]
 explicit_package_bases = true
 plugins = ["mypy_django_plugin.main"]

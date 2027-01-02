@@ -43,7 +43,7 @@ Precondition: `uv sync --locked --all-groups`.
 - `uv run ruff check .`; `uv run mypy --config-file pyproject.toml`
 
 ## Do not flag
-- `except A, B, C:` without parentheses in `middleware.py`: valid Python 3.14 syntax.
+- `except A, B, C:` without parentheses in `middleware.py`: valid Python syntax since 3.14.
 - The `"bogus"` sentinel.
 - `organization_is_isolated` always truthy and the `include_shared` parameter: kept for compatibility.
 - The nine `xfail(strict=True)` cases in `tests/test_formal_tenant_isolation.py`: a recorded known weakness, not a new bug.
